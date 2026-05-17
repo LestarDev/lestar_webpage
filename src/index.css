@@ -211,10 +211,12 @@ nav li:hover::after{
 
 .card-main{
   border: 1px solid var(--primary-color);
-  
+  top: 50%;
+  z-index: -1;
 }
 
 .scene {
+  margin: 25% 0 0 0;
   perspective: 2500px;
   width: 50vw;
   height: 50vh;
@@ -239,7 +241,9 @@ main {
   height: calc(var(--inner-gap) * 3);
   left: calc(50% - (var(--inner-gap) * 2 / 2));
   top: calc(50% - (var(--inner-gap) * 3 / 2));
-  transform: rotateY(calc( (var(--number) - 1) * (360deg / var(--howMany)) )) translateZ(300px);
-  background: red;
+  transform: rotateY(calc( (var(--number) - 1) * (360deg / var(--howMany)) )) translateZ(250px);
+  /* background: red; */
+  background: #fff;
+  z-index: 2;
   will-change: transform;
 }
