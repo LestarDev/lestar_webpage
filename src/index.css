@@ -1,0 +1,245 @@
+:root {
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #fff;
+  --border: #e5e4e7;
+  --code-bg: #f4f3ec;
+  --accent: #aa3bff;
+  --accent-bg: rgba(170, 59, 255, 0.1);
+  --accent-border: rgba(170, 59, 255, 0.5);
+  --social-bg: rgba(244, 243, 236, 0.5);
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+
+
+  --inner-gap: 5rem;
+
+  --primary-color: #1BB95E;
+  --secondary-color: #161517;
+
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #9ca3af;
+    --text-h: #f3f4f6;
+    --bg: #161517;
+    --border: #2e303a;
+    --code-bg: #1f2028;
+    --accent: #c084fc;
+    --accent-bg: rgba(192, 132, 252, 0.15);
+    --accent-border: rgba(192, 132, 252, 0.5);
+    --social-bg: rgba(47, 48, 58, 0.5);
+    --shadow:
+      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  }
+
+  #social .button-icon {
+    filter: invert(1) brightness(2);
+  }
+}
+
+#root {
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  border-inline: 1px solid var(--border);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+h1 {
+  font-size: 56px;
+  letter-spacing: -1.68px;
+  margin: 32px 0;
+  @media (max-width: 1024px) {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
+h2 {
+  font-size: 24px;
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  margin: 0 0 8px;
+  @media (max-width: 1024px) {
+    font-size: 20px;
+  }
+}
+p {
+  margin: 0;
+}
+
+
+nav{
+  padding: 0 var(--inner-gap);
+  display: flex;
+  justify-content: space-between;
+  box-shadow: 0px 1px 20px 5px #000;
+  position: relative;
+}
+
+nav img{
+  max-width: 90px;
+  width: 90px;
+  height: 90px;
+}
+
+nav ul{
+  display: flex;
+  padding: 0;
+  list-style: none;
+  align-items: center;
+  width: 50%;
+  justify-content: space-between;
+}
+
+nav ul li{
+  border-radius: 30px;
+  background-color: var(--primary-color);
+  padding: 0.5rem 1rem ;
+  width: calc(var(--inner-gap) - 0.5rem);
+  text-align: center;
+  transition: all 0.3s;
+}
+
+nav ul a{
+  color: var(--secondary-color);
+  text-decoration: none;
+  font-weight: lighter;
+}
+
+nav li:hover{
+  border-radius: 0;
+}
+
+nav li::before{
+  content: '';
+  display: block;
+  position: absolute;
+  /* top: 0; */
+  bottom: 0;
+  transform: translateX(-1rem);
+  width: calc(var(--inner-gap) + 1.5rem);
+  height: 1px;
+  background: var(--primary-color);
+  opacity: 0;
+  transition: all 0.3s;
+}
+
+nav li::after{
+  content: '';
+  display: block;
+  position: absolute;
+  top: 0;
+  transform: translateX(-1rem);
+  width: calc(var(--inner-gap) + 1.5rem);
+  height: 1px;
+  background: var(--primary-color);
+  opacity: 0;
+  transition: all 0.3s;
+}
+
+nav li:hover::before{
+  content: '';
+  display: block;
+  position: absolute;
+  /* top: 0; */
+  bottom: 1rem;
+  transform: translateX(-1rem);
+  width: calc(var(--inner-gap) + 1.5rem);
+  height: 1px;
+  background: var(--primary-color);
+  opacity: 1;
+}
+
+nav li:hover::after{
+  content: '';
+  display: block;
+  position: absolute;
+  top: 1rem;
+  transform: translateX(-1rem);
+  width: calc(var(--inner-gap) + 1.5rem);
+  height: 1px;
+  background: var(--primary-color);
+  opacity: 1;
+}
+
+
+
+.card-main, .card{
+  width: calc(var(--inner-gap) * 2);
+  height: calc(var(--inner-gap) * 3);
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-50%);
+}
+
+.card-main{
+  border: 1px solid var(--primary-color);
+  
+}
+
+.scene {
+  perspective: 2500px;
+  width: 50vw;
+  height: 50vh;
+  margin: 0 auto;
+}
+
+main {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: fly 30s linear infinite;
+}
+
+@keyframes fly {
+  from { transform: rotateY(0deg); }
+  to   { transform: rotateY(360deg); }
+}
+
+.card {
+  position: absolute;
+  width: calc(var(--inner-gap) * 2);
+  height: calc(var(--inner-gap) * 3);
+  left: calc(50% - (var(--inner-gap) * 2 / 2));
+  top: calc(50% - (var(--inner-gap) * 3 / 2));
+  transform: rotateY(calc( (var(--number) - 1) * (360deg / var(--howMany)) )) translateZ(300px);
+  background: red;
+  will-change: transform;
+}
