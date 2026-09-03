@@ -1,4 +1,3 @@
-import logo from "./../assets/Lestar IT - logo (1).png"
 import "./Outlet.css";
 
 const OutletPage = () => {
